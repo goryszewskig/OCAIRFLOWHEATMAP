@@ -48,9 +48,6 @@ def compute_schedule_distribution(lookahead_days: int = 14) -> dict:
         if not dag.schedule:
             continue
 
-        if getattr(dag, "is_paused", False):
-            continue
-
         timetable = dag.timetable
         start_date = dag.start_date
 
