@@ -1,9 +1,6 @@
 <p align="center">
-  <img src="assets/banner.png" alt="dbt-model-diff banner" width="900" />
+  <img src="assets/banner.png" width="900" />
 </p>
-
-# airflow-schedule-heatmap
-Visualize how your Airflow DAG schedules are distributed across the day with an interactive heatmap
 
 # Airflow Schedule Insights
 
@@ -18,21 +15,41 @@ It acts as a **schedule observability dashboard** and a first step toward a **Sm
 - **Schedule Heatmap**
   - Weekday × hour distribution of projected DAG runs
 
+<p align="center">
+  <img src="assets/heatmap.png" width="900" />
+</p>
+
 - **Scheduler Load Curve**
   - Understand hourly scheduler pressure
 
+<p align="center">
+  <img src="assets/load_curve.png" width="900" />
+</p>
+
 - **Hourly Distribution**
   - See total projected runs per hour
+
+  <p align="center">
+  <img src="assets/hourly_dist.png" width="900" />
+</p>
+
 
 - **Daily Scheduler Load**
   - Highlights free hours
   - Recommends low‑load windows
 
+    <p align="center">
+    <img src="assets/daily_load.png" width="900" />
+    </p>
+
+
 - **Planning Window Selector**
   - 7 / 14 / 30 day projections
 
-- **Airflow Navigation Integration**
-  - Plugin appears directly in the Airflow sidebar
+     <p align="center">
+    <img src="assets/selector.png" width="900" />
+    </p>
+
 
 ---
 
