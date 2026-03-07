@@ -72,13 +72,52 @@ The plugin analyzes DAG schedules and projects their future execution windows.
 
 The backend exposes a JSON API consumed by the dashboard.
 
-Example endpoint:
+# Architecture
 
-```
-/smart-scheduling/heatmap?days=14
-```
+Below is the high-level architecture of **Airflow Schedule Insights**.
 
----
+```mermaid
+flowchart LR
+
+    subgraph Airflow["Apache Airflow 3.x"]
+        NAV["Sidebar Navigation<br/>Schedule Insights"]
+        PLUGIN["Airflow Plugin"]
+        DAGBAG["DagBag<br/>Load DAG Definitions"]
+        TIMETABLE["Airflow Timetables<br/>Schedule Logic"]
+    end
+
+    subgraph Backend["Plugin Backend (FastAPI)"]
+        API["API Endpoint<br/>/smart-scheduling/heatmap"]
+        SERVICE["Schedule Service"]
+        PROJECTION["Run Projection Engine"]
+        AGG["Aggregation Layer"]
+    end
+
+    subgraph Frontend["React Dashboard"]
+        UI["Schedule Insights UI"]
+        HEATMAP["Schedule Heatmap"]
+        CURVE["Scheduler Load Curve"]
+        HIST["Hourly Distribution"]
+        WINDOWS["Daily Scheduler Load<br/>Free Windows"]
+    end
+
+    NAV --> UI
+    UI -->|REST API| API
+
+    API --> SERVICE
+    SERVICE --> DAGBAG
+    SERVICE --> TIMETABLE
+
+    DAGBAG --> PROJECTION
+    TIMETABLE --> PROJECTION
+
+    PROJECTION --> AGG
+
+    AGG --> HEATMAP
+    AGG --> CURVE
+    AGG --> HIST
+    AGG --> WINDOWS
+```
 
 # Project Structure
 
