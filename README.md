@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="dbt-model-diff banner" width="100%" />
+</p>
+
 # airflow-schedule-heatmap
 Visualize how your Airflow DAG schedules are distributed across the day with an interactive heatmap
 
