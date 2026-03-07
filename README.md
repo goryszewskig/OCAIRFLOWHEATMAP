@@ -9,6 +9,11 @@ Airflow Schedule Insights is an Apache Airflow 3.1 plugin that visualizes how DA
 It acts as a **schedule observability dashboard** and a first step toward a **Smart Scheduling Assistant for Airflow**.
 
 ---
+# Demo
+
+<video width="900" controls>
+  <source src="assets/schedule_insights_demo.mov" type="video/mp4">
+</video>
 
 # Features
 
