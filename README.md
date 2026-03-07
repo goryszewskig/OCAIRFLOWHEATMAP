@@ -80,43 +80,6 @@ Example endpoint:
 
 ---
 
-# Architecture
-
-The plugin consists of two parts.
-
-## Backend
-
-Implemented as an Airflow plugin with FastAPI.
-
-Responsibilities:
-
-- DAG schedule analysis
-- schedule projection
-- aggregation logic
-- API responses
-
-Main files:
-
-```
-airflow_plugin.py
-api.py
-schedule_service.py
-```
-
-## Frontend
-
-A React dashboard that visualizes schedule data.
-
-Responsibilities:
-
-- render charts
-- show insights
-- allow window selection
-
-Built separately and copied into the plugin.
-
----
-
 # Project Structure
 
 ```
@@ -221,12 +184,6 @@ api.py
 # Local Development with Docker Airflow
 
 Typical workflow using your Makefile.
-
-### Start Postgres
-
-```
-make postgress-up
-```
 
 ### Build Airflow image
 
